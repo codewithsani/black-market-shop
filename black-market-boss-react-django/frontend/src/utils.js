@@ -1,0 +1,3 @@
+export const money=value=>Number(value||0).toLocaleString(undefined,{style:'currency',currency:'EUR'});
+export const customerIcon=type=>({'Collector':'🎩','Bargain Hunter':'🧢','Rich Buyer':'🕶','Regular':'🙂','Mysterious Buyer':'🎭'}[type]||'🙂');
+export function negotiationOptions(customer,item){const base=Number(item.price),offer=customer.type==='Bargain Hunter'?base*.82:customer.type==='Rich Buyer'?base*1.05:base*.94;return[{label:'ACCEPT OFFER',price:offer,action:'Offer accepted'},{label:'SELL AT LIST PRICE',price:base,action:'List price'},{label:'COUNTEROFFER',price:base*1.1,action:'Premium counteroffer'}]}
